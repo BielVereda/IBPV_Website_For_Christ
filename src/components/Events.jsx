@@ -5,30 +5,67 @@ export default function Events() {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   );
-  const events = [
-    {
-      id: 1,
-      title: 'Classe de Batismo',
-      badge: '01 de Novembro',
-      badgeType: 'upcoming',
-      image: 'assets/images/dates/classe_de_batismo.jpg',
-      description: 'Classe Adultos: às 17h (Prédio Novas Gerações). Adolescentes: às 9h (na Sede).',
-      date: '01/11/2026',
-      time: '09:00 / 17:00',
-      instagram: 'https://www.instagram.com/p/DeRyGJHDTT7/',
-    },
-    {
-      id: 2,
-      title: 'Congresso Infantil',
-      badge: '17 de Outubro',
-      badgeType: 'upcoming',
-      image: 'assets/images/dates/festa_dia_das_criancas_1.jpg',
-      description: '"A vida com Jesus é Doce!" - Um culto especial + uma festa preparada para toda a família. Sábado às 14h na Igreja Batista Pedra Viva.',
-      date: '17/10/2026',
-      time: '14:00',
-      instagram: 'https://www.instagram.com/p/DdsJ-A4EVMd/?img_index=1',
-    },
-  ];
+  const [events, setEvents] = useState([]);
+
+  // Busca dados da planilha do Google Sheets
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const response = await fetch(
+          'https://docs.google.com/spreadsheets/d/1_r7UMRG-K42GXNjqUcaqUSI1OxAwsRUPElVwxZqQuHE/export?format=csv&gid=0'
+        );
+        const csvText = await response.text();
+        
+        // Parse CSV - respeita campos entre aspas
+        const parseCSVLine = (line) => {
+          const result = [];
+          let current = '';
+          let inQuotes = false;
+          
+          for (let i = 0; i < line.length; i++) {
+            const char = line[i];
+            if (char === '"') {
+              inQuotes = !inQuotes;
+            } else if (char === ',' && !inQuotes) {
+              result.push(current.trim().replace(/^"|"$/g, ''));
+              current = '';
+            } else {
+              current += char;
+            }
+          }
+          result.push(current.trim().replace(/^"|"$/g, ''));
+          return result;
+        };
+        
+        const lines = csvText.split('\n');
+        const headers = parseCSVLine(lines[0]).map(h => h.trim().toLowerCase());
+        
+        const parsedEvents = lines.slice(1).filter(line => line.trim()).map((line, index) => {
+          const values = parseCSVLine(line);
+          const event = {};
+          headers.forEach((header, i) => {
+            event[header] = values[i] || '';
+          });
+          
+          return {
+            id: index + 1,
+            title: event.titulo || '',
+            badge: event.data || '',
+            badgeType: 'upcoming',
+            description: event.descricao || '',
+            date: event.data || '',
+            instagram: event.link || '',
+          };
+        }).filter(e => e.title && e.date);
+        
+        setEvents(parsedEvents);
+      } catch (error) {
+        console.error('Erro ao buscar eventos da planilha:', error);
+      }
+    };
+    
+    fetchEvents();
+  }, []);
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % events.length);
@@ -104,16 +141,6 @@ export default function Events() {
                             />
                             {event.date}
                           </span>
-                          <span className="event-time">
-                            <span
-                              className="event-meta-icon event-meta-icon--time"
-                              aria-hidden="true"
-                              style={{
-                                '--icon-url': `url("${import.meta.env.BASE_URL}assets/images/icons/relogio.png")`,
-                              }}
-                            />
-                            {event.time}
-                          </span>
                         </div>
                       )}
                       {event.instagram && (
@@ -129,15 +156,6 @@ export default function Events() {
                           Ver no Instagram
                         </a>
                       )}
-                    </div>
-                    <div className="event-image">
-                      <img
-                        src={event.image}
-                        alt={event.title}
-                        className="event-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
                     </div>
                   </div>
                 </div>
