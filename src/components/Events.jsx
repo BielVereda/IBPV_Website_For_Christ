@@ -1,5 +1,46 @@
 import { useState, useEffect } from 'react';
 
+const parseEventDate = (value) => {
+  if (!value) return null;
+
+  const normalized = value.trim().toLowerCase();
+  let match = normalized.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  }
+
+  match = normalized.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (match) {
+    return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+  }
+
+  match = normalized.match(/(\d{1,2})\/(\d{1,2})/);
+  if (match) {
+    return new Date(new Date().getFullYear(), Number(match[2]) - 1, Number(match[1]));
+  }
+
+  const months = [
+    'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+    'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+  ];
+  match = normalized.match(/(\d{1,2})\s+de\s+([a-zç]+)/);
+  if (match) {
+    const monthIndex = months.findIndex((month) => month === match[2]);
+    if (monthIndex !== -1) {
+      const yearMatch = normalized.match(/\b(20\d{2}|19\d{2})\b/);
+      const year = yearMatch ? Number(yearMatch[1]) : new Date().getFullYear();
+      return new Date(year, monthIndex, Number(match[1]));
+    }
+  }
+
+  return null;
+};
+
+const startOfToday = () => {
+  const today = new Date();
+  return new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+};
+
 export default function Events() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(
@@ -16,32 +57,49 @@ export default function Events() {
         );
         const csvText = await response.text();
         
-        // Parse CSV - respeita campos entre aspas
-        const parseCSVLine = (line) => {
-          const result = [];
+        // Parse the full CSV so quoted fields can contain commas and newlines.
+        const parseCSV = (text) => {
+          const rows = [];
+          let row = [];
           let current = '';
           let inQuotes = false;
-          
-          for (let i = 0; i < line.length; i++) {
-            const char = line[i];
+
+          for (let i = 0; i < text.length; i++) {
+            const char = text[i];
+
             if (char === '"') {
-              inQuotes = !inQuotes;
+              if (inQuotes && text[i + 1] === '"') {
+                current += '"';
+                i++;
+              } else {
+                inQuotes = !inQuotes;
+              }
             } else if (char === ',' && !inQuotes) {
-              result.push(current.trim().replace(/^"|"$/g, ''));
+              row.push(current.trim());
               current = '';
+            } else if ((char === '\n' || char === '\r') && !inQuotes) {
+              row.push(current.trim());
+              rows.push(row);
+              row = [];
+              current = '';
+              if (char === '\r' && text[i + 1] === '\n') i++;
             } else {
               current += char;
             }
           }
-          result.push(current.trim().replace(/^"|"$/g, ''));
-          return result;
+
+          if (current || row.length) {
+            row.push(current.trim());
+            rows.push(row);
+          }
+
+          return rows;
         };
-        
-        const lines = csvText.split('\n');
-        const headers = parseCSVLine(lines[0]).map(h => h.trim().toLowerCase());
-        
-        const parsedEvents = lines.slice(1).filter(line => line.trim()).map((line, index) => {
-          const values = parseCSVLine(line);
+
+        const rows = parseCSV(csvText);
+        const headers = rows[0].map((header) => header.replace(/^\uFEFF/, '').toLowerCase());
+
+        const parsedEvents = rows.slice(1).filter((row) => row.some((value) => value.trim())).map((values, index) => {
           const event = {};
           headers.forEach((header, i) => {
             event[header] = values[i] || '';
@@ -57,8 +115,51 @@ export default function Events() {
             instagram: event.link || '',
           };
         }).filter(e => e.title && e.date);
-        
-        setEvents(parsedEvents);
+
+        const today = startOfToday();
+        const sortedEvents = [...parsedEvents].sort((first, second) => {
+          const firstDate = parseEventDate(first.date);
+          const secondDate = parseEventDate(second.date);
+          const firstTime = firstDate ? firstDate.getTime() : null;
+          const secondTime = secondDate ? secondDate.getTime() : null;
+
+          if (firstTime === null && secondTime === null) return 0;
+          if (firstTime === null) return 1;
+          if (secondTime === null) return -1;
+
+          const firstPassed = firstTime < today;
+          const secondPassed = secondTime < today;
+
+          if (firstPassed !== secondPassed) return firstPassed ? 1 : -1;
+          if (firstPassed) return secondTime - firstTime;
+          return firstTime - secondTime;
+        }).map((event) => {
+          const eventDate = parseEventDate(event.date);
+          let badge = 'Data a confirmar';
+          let badgeType = 'past';
+
+          if (eventDate) {
+            const eventTime = eventDate.getTime();
+            if (eventTime === today) {
+              badge = 'Hoje';
+              badgeType = 'upcoming';
+            } else if (eventTime > today) {
+              badge = 'Próximo';
+              badgeType = 'upcoming';
+            } else {
+              badge = 'Realizado';
+              badgeType = 'past';
+            }
+          }
+
+          return {
+            ...event,
+            badge,
+            badgeType,
+          };
+        });
+
+        setEvents(sortedEvents);
       } catch (error) {
         console.error('Erro ao buscar eventos da planilha:', error);
       }
@@ -124,25 +225,33 @@ export default function Events() {
                 <div key={event.id} className="event-card">
                   <div className="event-content">
                     <div className="event-info">
-                      <div className={`event-badge ${event.badgeType}`}>
-                        {event.badge}
+                      <div className="event-status-row">
+                        {event.date && (
+                          <div className="event-meta">
+                            <span className="event-date">
+                              <span
+                                className="event-meta-icon event-meta-icon--date"
+                                aria-hidden="true"
+                                style={{
+                                  '--icon-url': `url("${import.meta.env.BASE_URL}assets/images/icons/calendario.png")`,
+                                }}
+                              />
+                              {event.date}
+                            </span>
+                          </div>
+                        )}
+                        <div className={`event-badge ${event.badgeType}`}>
+                          {event.badge}
+                        </div>
                       </div>
                       <h3 className="event-title">{event.title}</h3>
-                      <p className="event-desc">{event.description}</p>
-                      {event.date && (
-                        <div className="event-meta">
-                          <span className="event-date">
-                            <span
-                              className="event-meta-icon event-meta-icon--date"
-                              aria-hidden="true"
-                              style={{
-                                '--icon-url': `url("${import.meta.env.BASE_URL}assets/images/icons/calendario.png")`,
-                              }}
-                            />
-                            {event.date}
-                          </span>
-                        </div>
-                      )}
+                      <div className="event-desc">
+                        {event.description.split(/\r?\n+/).map((paragraph, index) => (
+                          paragraph.trim() && (
+                            <p key={index}>{paragraph.trim()}</p>
+                          )
+                        ))}
+                      </div>
                       {event.instagram && (
                         <a
                           href={event.instagram}
