@@ -87,6 +87,7 @@
   --container-max: 1200px;
   --nav-height: 76px;
   --section-pad: var(--space-20) 0;
+  --cursor-lilac-dot: url("/assets/images/icons/cursor-lilac.png") 12 12, auto;
 }
 
 /* ---------- Reset ---------- */
@@ -112,6 +113,17 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+body * {
+  cursor: var(--cursor-lilac-dot) !important;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text !important;
 }
 
 img,
@@ -4033,26 +4045,29 @@ body {
   }
 }
 
-/* Botão flutuante do Instagram: só no celular, acima do WhatsApp */
+/* Botão flutuante do Instagram, acima do WhatsApp */
 .instagram-float {
-  display: none;
+  position: fixed;
+  z-index: 900;
+  width: 56px;
+  height: 56px;
+  right: var(--space-6);
+  bottom: calc(var(--space-6) + 56px + var(--space-3));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-white);
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 4px 20px hsla(335, 75%, 50%, 0.45);
 }
 
 @media (max-width: 767px) {
   .instagram-float {
-    position: fixed;
-    z-index: 900;
     width: 52px;
     height: 52px;
     right: var(--space-4);
     bottom: calc(var(--space-4) + 52px + var(--space-3) + env(safe-area-inset-bottom, 0px));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--clr-white);
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    box-shadow: 0 4px 20px hsla(335, 75%, 50%, 0.45);
   }
 }
 
