@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 
 const parseEventDate = (value) => {
   if (!value) return null;
@@ -47,6 +47,8 @@ export default function Events() {
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   );
   const [events, setEvents] = useState([]);
+  const trackWrapRef = useRef(null);
+  const activeCardRef = useRef(null);
 
   // Busca dados da planilha do Google Sheets
   useEffect(() => {
@@ -169,18 +171,33 @@ export default function Events() {
   }, []);
 
   const nextSlide = () => {
+    if (events.length < 2) return;
     setCurrentIndex((prev) => (prev + 1) % events.length);
   };
 
   const prevSlide = () => {
+    if (events.length < 2) return;
     setCurrentIndex((prev) => (prev - 1 + events.length) % events.length);
   };
+
+  useLayoutEffect(() => {
+    const activeCard = activeCardRef.current;
+    const trackWrap = trackWrapRef.current;
+    if (!activeCard || !trackWrap) return undefined;
+
+    const observer = new ResizeObserver(() => {
+      const style = window.getComputedStyle(trackWrap);
+      const verticalPadding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      trackWrap.style.height = `${activeCard.getBoundingClientRect().height + verticalPadding}px`;
+    });
+    observer.observe(activeCard);
+    return () => observer.disconnect();
+  }, [currentIndex, events]);
 
   // Detecta celular (<768px)
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
     const onChange = (e) => setIsMobile(e.matches);
-    setIsMobile(mq.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
@@ -189,10 +206,13 @@ export default function Events() {
   // O temporizador reinicia a cada troca de slide.
   // No celular não há swipe nem toque nos pontos: o carrossel gira sozinho.
   useEffect(() => {
+    if (events.length < 2) return undefined;
     const delay = isMobile ? 7000 : 8000;
-    const timer = setTimeout(nextSlide, delay);
+    const timer = setTimeout(() => {
+      setCurrentIndex((prev) => (prev + 1) % events.length);
+    }, delay);
     return () => clearTimeout(timer);
-  }, [currentIndex, isMobile]);
+  }, [currentIndex, isMobile, events.length]);
 
   return (
     <section className="events" id="eventos" aria-label="Eventos da Igreja">
@@ -216,13 +236,17 @@ export default function Events() {
             </svg>
           </button>
 
-          <div className="events-track-wrap">
+          <div className="events-track-wrap" ref={trackWrapRef}>
             <div
               className="events-track"
               style={{ transform: `translateX(-${currentIndex * 100}%)` }}
             >
-              {events.map((event) => (
-                <div key={event.id} className="event-card">
+              {events.map((event, index) => (
+                <div
+                  key={event.id}
+                  ref={index === currentIndex ? activeCardRef : null}
+                  className="event-card"
+                >
                   <div className="event-content">
                     <div className="event-info">
                       <div className="event-status-row">

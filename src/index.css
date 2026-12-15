@@ -2535,10 +2535,12 @@ select {
 .events-track-wrap {
   overflow: hidden;
   padding: var(--space-6) 0;
+  transition: height 0.9s var(--ease-inout);
 }
 
 .events-track {
   display: flex;
+  align-items: flex-start;
   transition: transform var(--dur-med) var(--ease-out);
   will-change: transform;
 }
