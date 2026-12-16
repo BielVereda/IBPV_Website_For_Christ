@@ -9,6 +9,7 @@ import Ministries from './components/Ministries'
 import Pastors from './components/Pastors'
 import Cultos from './components/Cultos'
 import Baptism from './components/Baptism'
+import NewMembers from './components/NewMembers'
 import PrayerForm from './components/PrayerForm'
 import Donation from './components/Donation'
 import MyKids from './components/MyKids'
@@ -80,6 +81,8 @@ function App() {
       '.baptism-content',
       '.baptism-visual',
       '.baptism-cta',
+      '.new-members-content',
+      '.new-members-visual',
       '.mykids-content',
     ]
 
@@ -108,6 +111,7 @@ function App() {
         <Pastors />
         <Cultos />
         <Baptism />
+        <NewMembers />
         <PrayerForm />
         <Donation />
         <MyKids />

@@ -63,6 +63,7 @@ export default function Navbar() {
     { id: 'pastores', label: 'Pastores' },
     { id: 'cultos', label: 'Nossos Cultos' },
     { id: 'batismo', label: 'Batismo' },
+    { id: 'novos-membros', label: 'Novos Membros' },
     { id: 'oracao', label: 'Pedido de Oração' },
     { id: 'oferta', label: 'Dízimos & Ofertas' },
   ];

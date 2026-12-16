@@ -2867,6 +2867,91 @@ select {
 }
 
 /* =====================================================
+   NEW MEMBERS
+   ===================================================== */
+.new-members {
+  padding: var(--section-pad);
+  background: var(--clr-white);
+}
+
+.new-members-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .new-members-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    text-align: left;
+  }
+}
+
+.new-members-cta {
+  margin-top: var(--space-6);
+}
+
+.new-members-content {
+  align-self: center;
+}
+
+.new-members-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-6);
+  background: var(--clr-purple-900);
+  border-radius: var(--radius-xl);
+}
+
+.new-members-visual::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 5%;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at center, hsla(270, 100%, 88%, 0.78), hsla(270, 100%, 78%, 0.3) 38%, transparent 72%),
+    radial-gradient(ellipse at center, hsla(263, 95%, 72%, 0.72), transparent 66%);
+  filter: blur(24px);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  transform: scale(0.9);
+  animation: new-members-aura 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes new-members-aura {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.new-members-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =====================================================
    MYKIDS
    ===================================================== */
 .mykids {
@@ -3379,6 +3464,11 @@ iframe {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .new-members-visual::before {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 

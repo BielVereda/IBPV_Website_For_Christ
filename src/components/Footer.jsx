@@ -52,6 +52,7 @@ export default function Footer() {
                   <li><a href="#pastores">Pastores</a></li>
                   <li><a href="#cultos">Cultos</a></li>
                   <li><a href="#batismo">Batismo</a></li>
+                  <li><a href="#novos-membros">Novos Membros</a></li>
                 </ul>
               </div>
             </div>

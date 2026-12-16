@@ -60,11 +60,12 @@ A página é composta por componentes independentes, renderizados em ordem no `A
 | 7 | `Pastors` | `#pastores` | Pastores e suas biografias |
 | 8 | `Cultos` | `#cultos` | Horários dos três cultos de domingo e transmissão ao vivo no YouTube (com tradução em Libras) |
 | 9 | `Baptism` | `#batismo` | Requisitos e inscrição para batismo via Google Forms |
-| 10 | `PrayerForm` | `#oracao` | Formulário de pedido de oração que abre o Gmail já preenchido |
-| 11 | `Donation` | `#oferta` | Dízimos e ofertas: PIX, transferência bancária e presencial |
-| 12 | `MyKids` | `#mykids` | Informações e link do app MyKids (Google Play) usado no Projeto Boa Terra |
-| 13 | `MapLocation` | `#localizacao` | Endereço, WhatsApp, links e mapa do Google embutido |
-| 14 | `Footer` | — | Navegação, redes sociais, contato e botões flutuantes |
+| 10 | `NewMembers` | `#novos-membros` | Apresentação e inscrição para a Sala de Novos Membros via Google Forms |
+| 11 | `PrayerForm` | `#oracao` | Formulário de pedido de oração que abre o Gmail já preenchido |
+| 12 | `Donation` | `#oferta` | Dízimos e ofertas: PIX, transferência bancária e presencial |
+| 13 | `MyKids` | `#mykids` | Informações e link do app MyKids (Google Play) usado no Projeto Boa Terra |
+| 14 | `MapLocation` | `#localizacao` | Endereço, WhatsApp, links e mapa do Google embutido |
+| 15 | `Footer` | — | Navegação, redes sociais, contato e botões flutuantes |
 
 ### Ministérios incluídos
 
@@ -121,7 +122,7 @@ Instituto Pedra Viva · Oração em Foco · Encontro 55+ · Ministério de Casai
 | `IntersectionObserver` | Animações de entrada, menu ativo e carregamento sob demanda |
 | Pointer Events | Swipe nos carrosséis |
 
-Serviços externos usados pelo site: Gmail (pedido de oração), WhatsApp (`wa.me`), Google Forms (batismo), Google Maps (iframe), YouTube, Instagram, Facebook, Linktree e Google Play.
+Serviços externos usados pelo site: Gmail (pedido de oração), WhatsApp (`wa.me`), Google Forms (batismo e novos membros), Google Maps (iframe), YouTube, Instagram, Facebook, Linktree e Google Play.
 
 ---
 
@@ -135,7 +136,7 @@ Serviços externos usados pelo site: Gmail (pedido de oração), WhatsApp (`wa.m
 ├── public/
 │   └── assets/
 │       └── images/
-│           ├── general/       # hero.jpg, ibpv_atualmente.png
+│           ├── general/       # hero.jpg, ibpv_atualmente.png, sala_de_novos_membros.png
 │           ├── icons/         # logos (branca/roxa) e ícone do Linktree
 │           ├── dates/         # imagens de eventos e batismo
 │           ├── pastores/      # fotos dos pastores
