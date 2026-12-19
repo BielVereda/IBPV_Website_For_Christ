@@ -19,7 +19,7 @@ export default function Footer() {
 
             <div className="footer-brand">
               <a href="#inicio" className="footer-logo" aria-label="Igreja Batista Pedra Viva">
-                <img src="assets/images/icons/logo-ibpv-branca.png" alt="Igreja Batista Pedra Viva" className="footer-logo-img" loading="lazy" decoding="async" />
+                <img src="assets/images/icons/logo-ibpv-branca.svg" alt="Igreja Batista Pedra Viva" className="footer-logo-img" loading="lazy" decoding="async" />
               </a>
               <p className="footer-tagline">Uma Igreja que ama, acolhe &amp; discipula.</p>
               <div className="footer-social" aria-label="Redes sociais">
