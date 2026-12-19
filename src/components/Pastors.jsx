@@ -89,7 +89,7 @@ export default function Pastors() {
               <img src="assets/images/pastores/pastor-hugo.jpg" alt="Pr. Hugo Mello, Pastor de Missionários da IBPV" className="pastor-img" loading="lazy" decoding="async" />
             </div>
             <div className="pastor-info">
-              <span className="pastor-role">Pastor de Missionários</span>
+              <span className="pastor-role">Pastor de Ministérios</span>
               <h3 className="pastor-name">Pr. Hugo Mello</h3>
               <p className="pastor-bio">
                 Casado com Vanessa e pai de três filhas, o Pr. Hugo faz parte da IBPV há mais de três anos. Atua com os jovens e adultos, além de cuidar da gestão administrativa e financeira da Igreja. Graduado em Teologia e formado também em Administração, acredita que liderar é servir com dedicação e alegria.
