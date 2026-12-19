@@ -52,7 +52,7 @@ A página é composta por componentes independentes, renderizados em ordem no `A
 | Ordem | Componente | `id` da âncora | O que apresenta |
 | :-: | --- | --- | --- |
 | 1 | `Navbar` | — | Cabeçalho fixo com logo e menu. Destaca a seção ativa |
-| 2 | `Hero` | `#inicio` | Imagem de abertura com parallax, slogan e botão para os horários de culto |
+| 2 | `Hero` | `#inicio` | Carrossel de imagens com fade, slogan, horários de culto e botão para a transmissão ao vivo |
 | 3 | `Events` | `#eventos` | **Agenda IBPV**: carrossel com os próximos eventos |
 | 4 | `Anniversary` | `#aniversario` | Destaque sazonal dos 40 anos da igreja (outubro) com link para o Instagram |
 | 5 | `About` | `#sobre` | **Nossa história**: fundação em 1986, trajetória e missão |
@@ -84,6 +84,10 @@ Instituto Pedra Viva · Oração em Foco · Encontro 55+ · Ministério de Casai
 ### Animações de entrada
 - Elementos marcados recebem o atributo `data-reveal` e ganham animação ao entrar na tela (com atraso escalonado entre cartões). As animações respeitam a preferência de movimento reduzido do sistema.
 
+### Hero (`Hero`)
+- Todas as imagens são pré-carregadas antes do carrossel começar; depois, elas se alternam a cada 6 segundos com sobreposição em fade, sem deslocamento lateral. Para quem prefere movimento reduzido, a troca continua sem a animação de fade.
+- O botão **Assistir ao vivo** leva ao canal da IBPV no YouTube.
+
 ### Agenda de eventos (`Events`)
 - **Desktop e tablet**: carrossel com setas, pontos de navegação e passagem automática a cada 8 segundos.
 - **Celular**: sem setas e sem passagem automática; navegação por **swipe** (o card acompanha o dedo) e pontos como indicador.
@@ -91,6 +95,7 @@ Instituto Pedra Viva · Oração em Foco · Encontro 55+ · Ministério de Casai
 ### Ministérios (`Ministries`)
 - Carrossel que mostra **3 cards** (≥1024px), **2** (≥768px) ou **1** (celular).
 - Swipe no celular com resistência nas pontas, setas no desktop e pontos de navegação.
+- Avanço automático a cada 6 segundos, sem pausar ao passar o mouse ou focar os controles.
 - **Imagens de fundo carregadas sob demanda**: só carregam quando a seção se aproxima da tela e apenas para os cards visíveis (mais um à frente).
 
 ### Pedido de oração (`PrayerForm`)
