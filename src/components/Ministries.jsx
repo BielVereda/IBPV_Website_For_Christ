@@ -133,6 +133,7 @@ export default function Ministries() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(1);
   const [cardWidth, setCardWidth] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const trackRef = useRef(null);
   const sectionRef = useRef(null);
 
@@ -179,6 +180,16 @@ export default function Ministries() {
 
   const maxIndex = Math.max(0, ministriesData.length - visibleCards);
 
+  useEffect(() => {
+    if (!nearViewport || isDragging || maxIndex === 0) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setCurrentIndex((index) => (index >= maxIndex ? 0 : Math.min(maxIndex, index + visibleCards)));
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isDragging, maxIndex, nearViewport, visibleCards]);
+
   // Carrega os cards visíveis + 1 à frente; o que já foi carregado não volta atrás
   useEffect(() => {
     setFurthestSeen((prev) => Math.max(prev, currentIndex + visibleCards));
@@ -206,7 +217,6 @@ export default function Ministries() {
 
   // Swipe com o dedo: o card acompanha o movimento e, ao soltar, avança ou volta
   const [dragX, setDragX] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef({ active: false, startX: 0, startY: 0, locked: false });
 
   const handlePointerDown = (e) => {
@@ -277,7 +287,10 @@ export default function Ministries() {
         </div>
       </div>
 
-      <div className="carousel-wrapper" aria-label="Carrossel de ministérios">
+      <div
+        className="carousel-wrapper"
+        aria-label="Carrossel de ministérios"
+      >
         <button
           className="carousel-btn carousel-btn--prev"
           onClick={handlePrev}
