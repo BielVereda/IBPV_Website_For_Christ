@@ -3139,7 +3139,8 @@ select {
 .pastors,
 .prayer,
 .anniversary,
-.mykids {
+.mykids,
+.biblical-school {
   --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z'/%3E%3C/svg%3E");
 }
 
@@ -3150,7 +3151,9 @@ select {
 .pastors::after,
 .prayer::after,
 .anniversary::after,
-.mykids::after {
+.mykids::after,
+.biblical-school::before,
+.biblical-school::after {
   content: '';
   position: absolute;
   left: 0;
@@ -3165,7 +3168,8 @@ select {
 .pastors::before,
 .prayer::before,
 .anniversary::before,
-.mykids::before {
+.mykids::before,
+.biblical-school::before {
   top: -1px;
   background-color: var(--wave-top);
 }
@@ -3173,10 +3177,17 @@ select {
 .pastors::after,
 .prayer::after,
 .anniversary::after,
-.mykids::after {
+.mykids::after,
+.biblical-school::after {
   bottom: -1px;
   transform: rotate(180deg);
   background-color: var(--wave-bottom);
+}
+
+/* Ministérios (offwhite) → Escola Bíblica → Pastores (roxo) */
+.biblical-school {
+  --wave-top: var(--clr-white);
+  --wave-bottom: var(--clr-white);
 }
 
 /* Events (branco) → Anniversary → About (branco) */
@@ -3226,7 +3237,8 @@ iframe {
 /* Seções com onda: padding sempre maior que a altura da onda */
 .pastors,
 .prayer,
-.anniversary {
+.anniversary,
+.biblical-school {
   padding: calc(var(--wave-h) + var(--space-8)) 0;
 }
 
@@ -3638,6 +3650,66 @@ iframe {
 
 .navbar.scrolled .nav-link.active {
   color: var(--clr-blue-500);
+}
+
+.navbar.navbar--church-life,
+.navbar.navbar--church-life.scrolled {
+  background: linear-gradient(135deg, var(--clr-purple-900), var(--clr-purple-800));
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 16px hsla(263, 70%, 12%, 0.24);
+}
+
+.navbar.navbar--church-life .logo-img--white {
+  opacity: 1;
+}
+
+.navbar.navbar--church-life .logo-img--purple {
+  opacity: 0;
+}
+
+.navbar.navbar--church-life .nav-link,
+.navbar.navbar--church-life.scrolled .nav-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.navbar.navbar--church-life .nav-link.active,
+.navbar.navbar--church-life.scrolled .nav-link.active {
+  color: var(--clr-yellow-400);
+}
+
+.navbar.navbar--church-life .burger-line,
+.navbar.navbar--church-life.scrolled .burger-line {
+  background: var(--clr-white);
+}
+
+.navbar.navbar--church-event,
+.navbar.navbar--church-event.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), var(--shadow-sm);
+}
+
+.navbar.navbar--church-event .logo-img--white {
+  opacity: 0;
+}
+
+.navbar.navbar--church-event .logo-img--purple {
+  opacity: 1;
+}
+
+.navbar.navbar--church-event .nav-link,
+.navbar.navbar--church-event.scrolled .nav-link {
+  color: var(--clr-gray-700);
+}
+
+.navbar.navbar--church-event .nav-link.active,
+.navbar.navbar--church-event.scrolled .nav-link.active {
+  color: var(--clr-purple-700);
+}
+
+.navbar.navbar--church-event .burger-line,
+.navbar.navbar--church-event.scrolled .burger-line {
+  background: var(--clr-gray-700);
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
@@ -4155,6 +4227,370 @@ body {
 
   .navbar .nav-menu .nav-link.nav-cta:hover {
     background: var(--clr-yellow-400);
+  }
+}
+
+/* ---------- Escola Bíblica ---------- */
+.biblical-school {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  padding: calc(var(--wave-h) + var(--space-8)) 0;
+  background:
+    radial-gradient(circle at 85% 20%, hsla(263, 62%, 64%, 0.24), transparent 28rem),
+    linear-gradient(135deg, var(--clr-purple-900) 0%, hsl(263, 64%, 28%) 100%);
+}
+
+.biblical-school::before {
+  transform: none;
+}
+
+.biblical-school::after {
+  transform: rotate(180deg) scaleX(-1);
+}
+
+.biblical-school-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-12);
+}
+
+.biblical-school-intro p {
+  max-width: 44rem;
+  color: hsl(263, 30%, 84%);
+  font-size: var(--text-lg);
+  line-height: 1.8;
+}
+
+.biblical-school-academies {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.biblical-academy-card {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 7.25rem;
+  padding: var(--space-5);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(8px);
+}
+
+.biblical-academy-number {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  color: var(--clr-purple-900);
+  background: var(--clr-yellow-500);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.biblical-academy-card h3 {
+  color: var(--clr-white);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  margin-bottom: var(--space-1);
+}
+
+.biblical-academy-card p {
+  color: hsl(263, 30%, 82%);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .biblical-school-academies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .biblical-academy-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .biblical-school-grid {
+    grid-template-columns: minmax(15rem, 0.78fr) minmax(30rem, 1.22fr);
+    align-items: center;
+  }
+
+  .biblical-school-intro {
+    padding-right: var(--space-8);
+  }
+
+  .biblical-school-academies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .biblical-academy-card {
+    min-height: 8.5rem;
+  }
+}
+
+/* ---------- Acontece na IBPV ---------- */
+.church-life {
+  padding: var(--section-pad);
+  background: var(--clr-offwhite);
+}
+
+.church-life-page {
+  min-height: 100dvh;
+  padding-top: calc(var(--nav-height) + var(--space-16));
+  padding-bottom: var(--space-20);
+}
+
+.church-event-heading {
+  padding: calc(var(--nav-height) + var(--space-12)) 0 var(--space-12);
+  color: var(--clr-gray-700);
+  background: var(--clr-white);
+}
+
+.church-event-heading .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.church-event-heading .section-eyebrow {
+  margin-top: var(--space-10);
+}
+
+.church-event-heading .section-title {
+  margin-bottom: var(--space-4);
+}
+
+.church-event-heading p {
+  max-width: 64ch;
+  color: var(--clr-gray-500);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+}
+
+.church-event-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  color: var(--clr-white);
+  background: var(--clr-purple-700);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.church-event-back:hover {
+  color: var(--clr-white);
+  background: var(--clr-purple-900);
+  transform: translateY(-2px);
+}
+
+.church-event-gallery {
+  min-height: 40vh;
+  padding: var(--space-12) 0 var(--space-20);
+  background: var(--clr-offwhite);
+}
+
+.church-event-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+
+.church-event-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--clr-gray-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.church-event-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.church-event-empty {
+  padding: var(--space-12);
+  color: var(--clr-gray-500);
+  background: var(--clr-white);
+  border: 1px dashed var(--clr-gray-300);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.church-life-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.church-life-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.church-life-layout--page {
+  display: block;
+}
+
+.church-life-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 100%;
+  padding: var(--space-4) var(--space-2);
+  color: var(--clr-white);
+  background: linear-gradient(160deg, var(--clr-purple-700), var(--clr-purple-900));
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  writing-mode: vertical-rl;
+  transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.church-life-view-all svg {
+  flex: 0 0 auto;
+  transform: rotate(90deg);
+}
+
+.church-life-card {
+  position: relative;
+  min-height: 18rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--clr-purple-900);
+  box-shadow: var(--shadow-md);
+}
+
+.church-life-card img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.church-life-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 25%, hsla(263, 70%, 12%, 0.88) 100%);
+}
+
+.church-life-card-content {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  left: var(--space-6);
+  color: var(--clr-white);
+}
+
+.church-life-card-content > span {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--clr-yellow-400);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.church-life-card-content h3 {
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+}
+
+.church-life-photo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  color: var(--clr-purple-900);
+  background: var(--clr-yellow-400);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.3;
+  transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.church-life-photo-link svg {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 640px) {
+  .church-life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .church-life-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 18rem);
+  }
+
+  .church-life-card {
+    grid-column: span 4;
+  }
+
+  .church-life-card--featured {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+
+  .church-life-card:nth-child(2),
+  .church-life-card:nth-child(3) {
+    grid-column: span 3;
+  }
+
+  .church-life-card:nth-child(4),
+  .church-life-card:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .church-life-photo-link:hover {
+    transform: translateY(-2px);
+    background: var(--clr-yellow-300);
+  }
+
+  .church-life-view-all:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(160deg, var(--clr-purple-600), var(--clr-purple-800));
+  }
+
+  .biblical-academy-card {
+    transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) ease;
+  }
+
+  .biblical-academy-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .church-life-card:hover img {
+    transform: scale(1.04);
   }
 }
 

@@ -223,6 +223,9 @@ Para remover um evento já realizado, apague o objeto. O carrossel se ajusta soz
 ### Ministérios → `Ministries.jsx`
 Edite o array `ministriesData`. Cada ministério tem `id`, `title`, `bgGradient` (cor de fallback), `bgImage` (foto de fundo, opcional), `logo`, `desc`, `verseText`, `verseRef`, `instagram` e `instagramHandle`. Para adicionar um novo, copie um objeto existente e ajuste os campos, colocando as imagens em `ministerios/`.
 
+### Acontece na IBPV → `src/data/churchLifeEvents.js`
+Cada evento possui uma página de fotos própria. Adicione as imagens à pasta correspondente em `public/assets/images/aconteceu/` e inclua os nomes dos arquivos no array `photos` do evento. Por exemplo, as fotos de `aniversario_ibpv` ficam em `public/assets/images/aconteceu/aniversario_ibpv/`. O botão **Ver fotos** abre a galeria daquele evento; o título e a descrição da página também vêm desse arquivo.
+
 ### Pastores → `Pastors.jsx`
 Cada pastor é um `<article className="pastor-card">`. Copie um bloco, troque a foto em `assets/images/pastores/`, o cargo, o nome e a biografia.
 

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -6,6 +6,9 @@ import Events from './components/Events'
 import Anniversary from './components/Anniversary'
 import About from './components/About'
 import Ministries from './components/Ministries'
+import BiblicalSchool from './components/BiblicalSchool'
+import ChurchLife from './components/ChurchLife'
+import ChurchEventPage from './components/ChurchEventPage'
 import Pastors from './components/Pastors'
 import Cultos from './components/Cultos'
 import Baptism from './components/Baptism'
@@ -18,6 +21,46 @@ import Footer from './components/Footer'
 import './index.css'
 
 function App() {
+  const [currentHash, setCurrentHash] = useState(() => window.location.hash)
+  const isChurchLifePage = currentHash === '#acontece'
+  const eventPhotoSlug = currentHash.startsWith('#fotos/')
+    ? decodeURIComponent(currentHash.slice('#fotos/'.length))
+    : null
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentHash(window.location.hash)
+
+      if (window.location.hash && window.location.hash !== '#acontece') {
+        window.requestAnimationFrame(() => {
+          const targetId = decodeURIComponent(window.location.hash.slice(1))
+          const target = document.getElementById(targetId)
+          if (target) {
+            window.lenis?.scrollTo(target, { offset: 0, duration: 1.4, force: true })
+          }
+        })
+      } else if (!window.location.hash) {
+        window.requestAnimationFrame(() => {
+          window.lenis?.scrollTo(0, { duration: 1.4, force: true })
+        })
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  useEffect(() => {
+    if (!isChurchLifePage && !eventPhotoSlug) return undefined
+
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo(0, 0)
+      window.lenis?.scrollTo(0, { immediate: true, force: true })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [currentHash, eventPhotoSlug, isChurchLifePage])
+
   useEffect(() => {
     // Scroll suave (roda do mouse) + navegação suave por âncoras (#id)
     const lenis = new Lenis({
@@ -35,6 +78,7 @@ function App() {
       if (!link) return
       const id = decodeURIComponent(link.getAttribute('href').slice(1))
       if (!id) return
+      if (id === 'acontece' || id.startsWith('fotos/')) return
       const target = document.getElementById(id)
       if (!target) return
       e.preventDefault()
@@ -84,6 +128,8 @@ function App() {
       '.new-members-content',
       '.new-members-visual',
       '.mykids-content',
+      '.biblical-academy-card',
+      '.church-life-card',
     ]
 
     revealSelectors.forEach((selector) => {
@@ -102,22 +148,32 @@ function App() {
   return (
     <>
       <Navbar />
-      <main id="main-content">
-        <Hero />
-        <Events />
-        <Anniversary />
-        <About />
-        <Ministries />
-        <Pastors />
-        <Cultos />
-        <Baptism />
-        <NewMembers />
-        <PrayerForm />
-        <Donation />
-        <MyKids />
-        <MapLocation />
-      </main>
-      <Footer />
+      {eventPhotoSlug ? (
+        <ChurchEventPage slug={eventPhotoSlug} />
+      ) : isChurchLifePage ? (
+        <main id="main-content">
+          <ChurchLife isPage />
+        </main>
+      ) : (
+        <main id="main-content">
+          <Hero />
+          <Events />
+          <ChurchLife />
+          <Anniversary />
+          <About />
+          <Ministries />
+          <BiblicalSchool />
+          <Pastors />
+          <Cultos />
+          <Baptism />
+          <NewMembers />
+          <PrayerForm />
+          <Donation />
+          <MyKids />
+          <MapLocation />
+        </main>
+      )}
+      {!isChurchLifePage && !eventPhotoSlug && <Footer />}
     </>
   )
 }

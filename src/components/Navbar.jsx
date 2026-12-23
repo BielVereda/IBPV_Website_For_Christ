@@ -3,7 +3,26 @@ import { useState, useEffect } from 'react';
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('inicio');
+  const [activeSection, setActiveSection] = useState(
+    () => window.location.hash.slice(1) || 'inicio'
+  );
+  const [isChurchLifePage, setIsChurchLifePage] = useState(
+    () => window.location.hash === '#acontece' || window.location.hash.startsWith('#fotos/')
+  );
+  const [isChurchEventPage, setIsChurchEventPage] = useState(
+    () => window.location.hash.startsWith('#fotos/')
+  );
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1);
+      setActiveSection(hash || 'inicio');
+      setIsChurchLifePage(hash === 'acontece' || hash.startsWith('fotos/'));
+      setIsChurchEventPage(hash.startsWith('fotos/'));
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,12 +74,13 @@ export default function Navbar() {
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
-  const navLinks = [
+  const navLinks = isChurchLifePage ? [
     { id: 'inicio', label: 'Home' },
-    { id: 'eventos', label: 'Eventos' },
+  ] : [
+    { id: 'acontece', label: 'Acontece na IBPV' },
     { id: 'sobre', label: 'Sobre Nós' },
     { id: 'ministerios', label: 'Ministérios' },
-    { id: 'pastores', label: 'Pastores' },
+    { id: 'escola-biblica', label: 'Escola Bíblica' },
     { id: 'cultos', label: 'Nossos Cultos' },
     { id: 'batismo', label: 'Batismo' },
     { id: 'novos-membros', label: 'Novos Membros' },
@@ -69,7 +89,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar" role="banner">
+    <header className={`navbar ${scrolled ? 'scrolled' : ''} ${isChurchLifePage ? 'navbar--church-life' : ''} ${isChurchEventPage ? 'navbar--church-event' : ''}`} id="navbar" role="banner">
       <div className="nav-container">
         <a href="#inicio" className="nav-logo" aria-label="Igreja Batista Pedra Viva - Página inicial" onClick={closeMenu}>
           <img src="assets/images/icons/logo-ibpv-branca.svg" alt="Igreja Batista Pedra Viva" className="logo-img logo-img--white" />

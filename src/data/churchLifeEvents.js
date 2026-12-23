@@ -1,0 +1,42 @@
+export const churchLifeEvents = [
+  {
+    folder: 'congresso_aviva',
+    title: 'Congresso AVIVA',
+    subtitle: 'Jovens',
+    image: 'assets/images/ministerios/aviva_jovem.avif',
+    description: 'Registros do Congresso AVIVA, com momentos de louvor, comunhão e aprendizado para os jovens da IBPV.',
+    photos: [],
+  },
+  {
+    folder: 'congresso_homens',
+    title: 'Congresso de Homens',
+    subtitle: 'Homens',
+    image: 'assets/images/ministerios/mentoria_de_homens.avif',
+    description: 'Fotos do Congresso de Homens e dos momentos de comunhão e edificação vividos pela igreja.',
+    photos: [],
+  },
+  {
+    folder: 'congresso_infantil',
+    title: 'Congresso Infantil',
+    subtitle: 'Crianças',
+    image: 'assets/images/ministerios/projeto_boa_terra.avif',
+    description: 'Registros do Congresso Infantil, celebrando a participação e a alegria das crianças da IBPV.',
+    photos: [],
+  },
+  {
+    folder: 'congresso_mulheres',
+    title: 'Congresso de Mulheres',
+    subtitle: 'Mulheres',
+    image: 'assets/images/ministerios/momentos_com_deus.avif',
+    description: 'Fotos do Congresso de Mulheres e dos momentos de comunhão e crescimento na fé.',
+    photos: [],
+  },
+  {
+    folder: 'aniversario_ibpv',
+    title: 'Aniversário da Igreja',
+    subtitle: 'Família IBPV',
+    image: 'assets/images/general/church-building.jpg',
+    description: 'Recordações das celebrações e dos momentos especiais da história da Igreja Batista Pedra Viva.',
+    photos: [],
+  },
+];

@@ -47,8 +47,10 @@ export default function Footer() {
                 <ul>
                   <li><a href="#inicio">Home</a></li>
                   <li><a href="#eventos">Eventos</a></li>
+                  <li><a href="#acontece">Acontece na IBPV</a></li>
                   <li><a href="#sobre">Nossa História</a></li>
                   <li><a href="#ministerios">Ministérios</a></li>
+                  <li><a href="#escola-biblica">Escola Bíblica</a></li>
                   <li><a href="#pastores">Pastores</a></li>
                   <li><a href="#cultos">Cultos</a></li>
                   <li><a href="#batismo">Batismo</a></li>
